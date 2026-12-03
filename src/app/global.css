@@ -1,0 +1,49 @@
+/* src/app/global.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+/* Styles généraux pour l'application */
+body {
+  @apply bg-prime-bg text-text-base antialiased;
+  font-family: 'Inter', sans-serif;
+  scroll-behavior: smooth;
+}
+
+/* Scrollbar stylisé pour un look cohérent en mode sombre */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: rgba(112, 112, 112, 0.4);
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(128, 128, 128, 0.6);
+}
+
+/* For Firefox */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(112, 112, 112, 0.4) transparent;
+}
+
+/* Transitions générales pour une interface fluide */
+button, a, input, select, textarea, .transition-colors, .transition-transform, .transition-opacity, .transition-shadow {
+    transition: all 0.3s ease-in-out;
+}
+
+/* Effets de focus subtils */
+*:focus {
+  outline: none;
+  /* Utilise la couleur d'accent définie dans tailwind.config.js (maintenant bleu doux) */
+  box-shadow: 0 0 0 2px theme('colors.accent-primary');
+  @apply ring-accent-primary;
+}
